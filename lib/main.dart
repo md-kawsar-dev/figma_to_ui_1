@@ -1,3 +1,4 @@
+import 'package:figma_to_ui_1/widget/recommended.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -63,6 +64,7 @@ class MyApp extends StatelessWidget {
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 10.0),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Calendar Date
               Row(
@@ -160,63 +162,43 @@ class MyApp extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 20,),
-              Container(
-                padding: EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  // color: Color(0xFFF5FAFE),
-                  color: Colors.red,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Column(
-                    children: [
-                      Container(
-                        height: 130,
-                        width: 200,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Color(0xFFFFD700)),
-                          image: DecorationImage(image: AssetImage("assets/images/img_1.png"),fit: BoxFit.cover)
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text("10% OFF",style: GoogleFonts.openSans(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xFF007EF2)
-                              ),),
-                            )
-                          ],
-                        ),
-
-                      )
-                    ],
-                  ),
+              // recommended section
+              Text(
+                "Recommended Hotels",
+                style: GoogleFonts.openSans(
+                    fontSize: 20.0,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF007EF2)
                 ),
               ),
-              Column(
-                children: [
-                  Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 10),
-                        child: Text(
-                          "Recommended Hotels",
-                          style: GoogleFonts.openSans(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF007EF2),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Recommended(),
+                    Recommended(),
+                    Recommended(),
+                  ],
+                ),
+              ),
+              // Business section
+              Text(
+                "Business Accommodates",
+                style: GoogleFonts.openSans(
+                    fontSize: 20.0,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF007EF2)
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Recommended(),
+                    Recommended(),
+                    Recommended(),
+                  ],
+                ),
               ),
             ],
           ),
